@@ -148,7 +148,7 @@ export const objetProjects = [
     id: 12,
     title: "Parfois j'aime bien quand ça brûle un peu",
     technique: "",
-    support: "Papier Hahnemühle baryta 315gr",
+    support: "Papier Hahnemühle baryta 315gr, rétro-éclairage LED",
     dimensions: "80 x 50 x 8cm",
     year: "2024",
     images: [

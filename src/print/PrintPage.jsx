@@ -38,13 +38,24 @@ export default function PrintPage() {
       </header>
 
       <section className="print-gallery">
-        <div className="print-image-container">
-          <img
-            src={currentSlide.image}
-            alt={project.title}
-            className="print-image"
-          />
-        </div>
+
+        
+<div className="print-image-container">
+  <img
+    key={currentSlide.image}
+    src={currentSlide.image}
+    alt={project.title}
+    className="print-image"
+    onLoad={(event) => {
+      event.currentTarget.classList.add("is-loaded");
+      event.currentTarget.parentElement?.classList.add("is-loaded");
+    }}
+    onError={() => {
+      console.error("Image impossible à charger :", currentSlide.image);
+    }}
+  />
+</div>
+
 
         <div className="print-controls">
           <button
