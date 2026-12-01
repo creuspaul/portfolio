@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { printProjects } from "./printData";
+import { printProjects } from "./PrintData";
 import "./print.css";
 
 const slides = printProjects.flatMap((project) =>
