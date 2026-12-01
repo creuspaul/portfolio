@@ -3,7 +3,7 @@ import PortfolioGrid from "./PortfolioGrid";
 import Atelier from "./atelier/atelier";
 import PrintPage from "./print/PrintPage";
 import ObjetPage from "./objet/ObjetPage";
-import EspacePage from "./espace/EspacePage";
+import EspacePage from "./espace/espacePage";
 
 export default function App() {
   const path = window.location.pathname;
