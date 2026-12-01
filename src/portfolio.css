@@ -1,0 +1,668 @@
+
+/* =========================================
+   PORTFOLIO PAUL CREUS
+   Palette : Vert / Violet / Blanc
+========================================= */
+
+/* =========================
+   1. VARIABLES
+========================= */
+
+:root {
+  --vert: #8affcc;
+  --violet: #1c041f;
+  --blanc: #ffffff;
+}
+
+/* =========================
+   2. GLOBAL
+========================= */
+
+.portfolio {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--blanc);
+  color: var(--violet);
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.portfolio * {
+  box-sizing: border-box;
+}
+
+.portfolio a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio img {
+  display: block;
+  width: 100%;
+}
+
+.print-page,
+.objet-page,
+.espace-page {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   3. HEADER
+========================= */
+
+
+.portfolio-header {
+  border-bottom: 2px solid #8affcc;
+}
+
+.portfolio-header {
+  width: 100%;
+  min-height: 82px;
+  padding: 18px 3.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--blanc);
+  position: relative;
+  z-index: 10;
+}
+
+.portfolio-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.portfolio-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  letter-spacing: -1.5px;
+  line-height: 0.95;
+}
+
+.portfolio-subtitle {
+  font-size: 12px;
+}
+
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 12px;
+}
+
+.portfolio-nav a {
+  transition: opacity 0.2s ease;
+}
+
+.portfolio-nav a:hover {
+  opacity: 0.45;
+}
+
+/* =========================
+   4. HERO / CARROUSEL
+========================= */
+
+.portfolio-hero {
+  width: 100%;
+  height: calc(100svh - 82px);
+  min-height: 500px;
+  position: relative;
+  overflow: hidden;
+  background: var(--blanc);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: heroFade 0.5s ease;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Conteneur des annotations */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px 3.5%;
+  color: var(--violet);
+  pointer-events: none;
+}
+
+/* Localisation */
+
+.hero-topline {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  font-size: 11px;
+  background: var(--vert);
+  padding: 4px 7px;
+  letter-spacing: 0.02em;
+}
+
+/* Légende */
+
+.hero-caption {
+  position: absolute;
+  left: 3.5%;
+  bottom: 25px;
+  z-index: 1;
+  font-size: 11px;
+  color: var(--violet);
+  background: var(--blanc);
+  padding: 5px 8px;
+}
+
+/* Commandes du carrousel */
+
+
+.hero-controls {
+  position: absolute;
+  right: 3.5%;
+  bottom: 20px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 5px 8px;
+
+  font-size: 12px;
+  color: var(--vert);
+  background: transparent;
+  pointer-events: auto;
+}
+
+.hero-controls button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--vert);
+
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 3px;
+
+  transition: opacity 0.2s ease;
+}
+
+.hero-controls button:hover {
+  opacity: 0.55;
+}
+
+
+/* =========================
+   5. CATEGORIES
+========================= */
+
+.portfolio-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 0;
+  padding: 30px 3.5%;
+  background: var(--blanc);
+}
+
+/* Carte individuelle */
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--blanc);
+  padding: 15px;
+}
+
+/* Photographies avec marges blanches */
+
+
+.category-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+
+.category-card:hover img {
+  opacity: 0.88;
+}
+
+/* Textes sous les images */
+
+.category-overlay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 0 10px;
+  color: var(--violet);
+  background: var(--blanc);
+}
+
+.category-index {
+  color: var(--violet);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.category-overlay h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.category-overlay p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.4;
+  max-width: 280px;
+  margin: 0 0 20px;
+}
+
+.category-link {
+  width: fit-content;
+  font-size: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--violet);
+  transition: opacity 0.2s ease;
+}
+
+.category-card:hover .category-link {
+  opacity: 0.5;
+}
+
+/* =========================
+   6. BIO
+========================= */
+
+.portfolio-bio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 440px;
+  background: var(--violet);
+  color: var(--blanc);
+}
+
+.bio-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7% 8%;
+}
+
+.section-label {
+  color: var(--vert);
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.bio-text h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4vw, 62px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin: 0 0 15px;
+}
+
+.bio-text p {
+  max-width: 480px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.45;
+  margin: 0 0 35px;
+}
+
+.bio-link {
+  width: fit-content;
+  font-size: 12px;
+  border-bottom: 1px solid var(--vert);
+  padding-bottom: 5px;
+  transition: opacity 0.2s ease;
+}
+
+.bio-link:hover {
+  opacity: 0.5;
+}
+
+/* Photographie BIO */
+
+.bio-image {
+  min-height: 440px;
+  overflow: hidden;
+}
+
+.bio-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* =========================
+   7. FOOTER
+========================= */
+
+.portfolio-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 100px;
+  padding: 25px 3.5%;
+  background: var(--blanc);
+  color: var(--violet);
+  font-size: 11px;
+}
+
+.footer-identity,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-identity strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.footer-contact a:hover,
+.footer-socials a:hover {
+  opacity: 0.5;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: flex-end;
+  gap: 25px;
+}
+
+/* =========================
+   8. TABLETTE
+========================= */
+
+@media (max-width: 1000px) {
+
+  .portfolio-hero {
+    min-height: 550px;
+    height: calc(85svh - 82px);
+  }
+
+  .portfolio-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-card:last-child {
+    grid-column: span 2;
+  }
+
+  .category-card:last-child img {
+    aspect-ratio: 2 / 0.8;
+  }
+
+  .portfolio-bio {
+    min-height: 350px;
+  }
+
+  .bio-image {
+    min-height: 350px;
+  }
+}
+
+/* =========================
+   9. MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+  /* HEADER */
+
+  .portfolio-header {
+    min-height: auto;
+    padding: 17px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .portfolio-name {
+    font-size: 27px;
+  }
+
+  .portfolio-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  /* HERO */
+
+  .portfolio-hero {
+    height: calc(100svh - 115px);
+    min-height: 500px;
+  }
+
+  .hero-image img {
+    object-position: center;
+  }
+
+  .hero-overlay {
+    padding: 20px 5%;
+  }
+
+  .hero-topline {
+    font-size: 10px;
+  }
+
+  .hero-caption {
+    left: 5%;
+    bottom: 20px;
+    font-size: 10px;
+  }
+
+  .hero-controls {
+    right: 5%;
+    bottom: 15px;
+    gap: 12px;
+  }
+
+  .hero-controls button {
+    font-size: 22px;
+  }
+
+  /* CATEGORIES */
+
+  .portfolio-categories {
+    grid-template-columns: 1fr;
+    padding: 15px 4%;
+  }
+
+  .category-card,
+  .category-card:last-child {
+    grid-column: auto;
+    min-height: auto;
+    aspect-ratio: auto;
+    padding: 10px 0 25px;
+  }
+
+  .category-card img,
+  .category-card:last-child img {
+    aspect-ratio: 1 / 0.85;
+  }
+
+  .category-overlay {
+    padding: 16px 0 5px;
+  }
+
+  .category-overlay h2 {
+    font-size: 24px;
+  }
+
+  .category-overlay p {
+    font-size: 15px;
+  }
+
+  /* BIO */
+
+  .portfolio-bio {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-text {
+    padding: 60px 6%;
+    min-height: 330px;
+  }
+
+  .bio-text p {
+    font-size: 17px;
+  }
+
+  .bio-image {
+    min-height: 320px;
+    height: 65vw;
+  }
+
+  /* FOOTER */
+
+  .portfolio-footer {
+    grid-template-columns: 1fr 1fr;
+    padding: 25px 5%;
+    gap: 25px 15px;
+  }
+
+  .footer-socials {
+    grid-column: span 2;
+    justify-content: flex-start;
+  }
+}
+
+/* =========================
+   10. PETITS ÉCRANS
+========================= */
+
+@media (max-width: 380px) {
+
+  .portfolio-nav {
+    font-size: 10px;
+  }
+
+  .portfolio-name {
+    font-size: 25px;
+  }
+
+  .hero-controls {
+    gap: 8px;
+  }
+
+  .category-overlay h2 {
+    font-size: 22px;
+  }
+
+}
+
+
+/* Format portrait des images de catégories, tous écrans */
+.category-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+}
+
+.portfolio-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+
+.footer-contact {
+  grid-column: 1;
+  justify-self: start;
+}
+
+
+.portfolio-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.footer-links a {
+  color: var(--violet);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--vert);
+}
+
+@media (max-width: 600px) {
+  .portfolio-footer {
+    gap: 30px;
+  }
+
+  .footer-links {
+    text-align: right;
+  }
+}
+
+.bio-text a {
+  color: #8affcc;
+  transition: color 0.2s ease;
+}
+
+.bio-text a:hover {
+  color: #ffffff;
+}
+
+/* TYPOGRAPHIE COMMUNE AUX PAGES */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}

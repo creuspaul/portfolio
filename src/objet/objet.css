@@ -1,0 +1,154 @@
+
+.objet-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1c041f;
+  padding: 0 4%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+}
+
+/* HEADER */
+
+.objet-header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #8affcc;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.objet-header a,
+.objet-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.objet-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 0.95;
+}
+
+/* GALERIE */
+
+.objet-gallery {
+  padding-top: 35px;
+}
+
+.objet-image-container {
+  width: 100%;
+  height: min(72vh, 850px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.objet-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* COMMANDES */
+
+.objet-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+  color: #1c041f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.objet-controls button {
+  border: none;
+  background: none;
+  color: #1c041f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.2s ease;
+}
+
+.objet-controls button:hover {
+  color: #8affcc;
+}
+
+/* LÉGENDES */
+
+.objet-caption {
+  margin-top: 35px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.objet-caption h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+}
+
+.objet-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #6b626d;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* FOOTER */
+
+.objet-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 80px;
+  padding: 20px 0;
+  border-top: 1px solid #8affcc;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .objet-page {
+    padding: 0 5%;
+  }
+
+  .objet-image-container {
+    height: 65vh;
+  }
+
+  .objet-gallery {
+    padding-top: 20px;
+  }
+
+  .objet-caption {
+    margin-top: 25px;
+  }
+
+  .objet-footer {
+    margin-top: 55px;
+  }
+}
