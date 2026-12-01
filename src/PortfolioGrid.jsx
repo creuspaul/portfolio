@@ -79,16 +79,19 @@ export default function PortfolioGrid() {
         </nav>
       </header>
 
-      {/* HERO CARROUSEL */}
-      <section className="portfolio-hero">
+{/* HERO CARROUSEL */}
+<section className="portfolio-hero">
 
-        <div className="hero-image">
-          <img
-            key={currentSlide}
-            src={currentSlide}
-            alt="Travail de Paul Creus"
-          />
-        </div>
+  <div className="hero-image">
+    <img
+      key={currentSlide}
+      src={currentSlide}
+      alt="Travail de Paul Creus"
+      onLoad={(event) =>
+        event.currentTarget.classList.add("is-loaded")
+      }
+    />
+  </div>
 
         <div className="hero-overlay">
 
