@@ -38,13 +38,23 @@ export default function ObjetPage() {
       </header>
 
       <section className="objet-gallery">
-        <div className="objet-image-container">
-          <img
-            src={currentSlide.image}
-            alt={project.title}
-            className="objet-image"
-          />
-        </div>
+        <div
+  className="objet-image-container"
+  key={currentSlide.image}
+>
+  <img
+    src={currentSlide.image}
+    alt={project.title}
+    className="objet-image"
+    onLoad={(event) => {
+      event.currentTarget.classList.add("is-loaded");
+      event.currentTarget.parentElement?.classList.add("is-loaded");
+    }}
+    onError={() => {
+      console.error("Image impossible à charger :", currentSlide.image);
+    }}
+  />
+</div>
 
         <div className="objet-controls">
           <button

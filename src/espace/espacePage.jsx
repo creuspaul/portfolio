@@ -38,13 +38,23 @@ export default function EspacePage() {
       </header>
 
       <section className="espace-gallery">
-        <div className="espace-image-container">
-          <img
-            src={currentSlide.image}
-            alt={project.title}
-            className="espace-image"
-          />
-        </div>
+       <div
+  className="espace-image-container"
+  key={currentSlide.image}
+>
+  <img
+    src={currentSlide.image}
+    alt={project.title}
+    className="espace-image"
+    onLoad={(event) => {
+      event.currentTarget.classList.add("is-loaded");
+      event.currentTarget.parentElement?.classList.add("is-loaded");
+    }}
+    onError={() => {
+      console.error("Image impossible à charger :", currentSlide.image);
+    }}
+  />
+</div>
 
         <div className="espace-controls">
           <button
